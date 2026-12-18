@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumbo | Resultados</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/resultados.css">
+</head>
+<body>
+
+  <!--NAV-BAR-->
+  <header class="nav">
+    <a href="index.html" class="nav-logo" aria-label="Rumbo, ir al inicio">
+      <img src="../img/logo/rumbo-logo-blanco.svg" alt="Rumbo">
+    </a>
+
+    <!-- Buscador + desplegable -->
+    <form class="buscador" action="resultados.html" method="get">
+      <input type="search" name="destino" class="buscador-input"
+             placeholder="Buscar" aria-label="Buscar destino o experiencia">
+      <button type="button" class="btn-redondo buscador-flecha" aria-label="Elegir fecha y personas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7,10 12,15 17,10"/></svg>
+      </button>
+
+      <!-- Panel oculto: aparece con classList.toggle("activo") -->
+      <div class="buscador-panel">
+        <label class="campo">
+          <span class="campo-label">Fecha</span>
+          <input type="date" name="fecha" class="campo-input">
+        </label>
+        <div class="campo">
+          <span class="campo-label">Personas</span>
+          <div class="contador">
+            <button type="button" class="contador-btn restar" aria-label="Una persona menos">−</button>
+            <input type="number" name="personas" class="contador-input" value="2" readonly>
+            <button type="button" class="contador-btn sumar" aria-label="Una persona más">+</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-buscar">Buscar</button>
+      </div>
+    </form>
+
+    <nav class="nav-iconos" aria-label="Mi cuenta">
+      <a href="../html/reserva.html" class="nav-icono" aria-label="Mis reservas">
+        <img src="../img/iconos/reservas-nav-actual.svg" alt="">
+      </a>
+      <a href="../html/mi-cuenta.html" class="nav-icono" aria-label="Mi cuenta">
+        <img src="../img/iconos/perfil-nav-actual.svg" alt="">
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!--FILTROS: botón que despliega el panel-->
+    <div class="filtros">
+      <button type="button" class="btn btn-filtros">Filtros</button>
+
+      <!-- Panel oculto: aparece con classList.toggle("activo") -->
+      <div class="filtros-panel">
+        <h3 class="filtros-titulo">Filtros</h3>
+
+        <span class="filtro-label">Precio</span>
+        <div class="filtro-fila">
+          <input type="number" id="precio-desde" class="filtro-input" placeholder="Desde $">
+          <input type="number" id="precio-hasta" class="filtro-input" placeholder="Hasta $">
+        </div>
+
+        <label class="filtro-label" for="duracion">Duración</label>
+        <select id="duracion" class="filtro-select">
+          <option value="">Elegir duración</option>
+          <option value="corta">1 a 3 días</option>
+          <option value="media">4 a 5 días</option>
+          <option value="larga">6 días o más</option>
+        </select>
+
+        <div class="filtro-fila">
+          <div>
+            <label class="filtro-label" for="fecha">Fecha</label>
+            <input type="date" id="fecha" class="filtro-input">
+          </div>
+          <div>
+            <span class="filtro-label">Personas</span>
+            <div class="contador">
+              <button type="button" class="contador-btn restar" aria-label="Una persona menos">−</button>
+              <input type="number" class="contador-input" value="2" readonly>
+              <button type="button" class="contador-btn sumar" aria-label="Una persona más">+</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="filtro-label" for="tipo">Tipo</label>
+        <select id="tipo" class="filtro-select">
+          <option value="">Elegir tipo</option>
+          <option value="Naturaleza">Naturaleza</option>
+          <option value="Aventura">Aventura</option>
+          <option value="Paseo">Paseo</option>
+          <option value="Cultura">Cultura</option>
+          <option value="Gastronomía">Gastronomía</option>
+          <option value="Relax">Relax</option>
+        </select>
+
+        <span class="filtro-label">Accesibilidad</span>
+        <label class="filtro-check">
+          Accesible para movilidad reducida
+          <input type="checkbox" id="accesible">
+        </label>
+
+        <div class="filtros-botones">
+          <button type="button" class="btn btn-aplicar">Aplicar</button>
+          <button type="button" class="btn btn-limpiar">Limpiar</button>
+        </div>
+      </div>
+    </div>
+
+    <!--CARRUSEL: RESULTADOS-->
+    <section class="seccion carrusel resultados" aria-labelledby="titulo-resultados">
+      <h2 class="seccion-titulo" id="titulo-resultados">Resultados</h2>
+      <button class="carrusel-flecha prev" aria-label="Anteriores">
+        <svg viewBox="0 0 26 48" aria-hidden="true"><polyline points="24,2 2,24 24,46"/></svg>
+      </button>
+      <div class="carrusel-ventana">
+        <div class="carrusel-pista">
+          <article class="card" data-precio="650000" data-dias="5" data-tipo="Naturaleza" data-accesible="no">
+            <div class="card-foto">
+              <img src="../img/cards/01-destacados-glaciar-perito-moreno.jpg" alt="Glaciar Perito Moreno">
+            </div>
+            <button class="favorito" data-id="1" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Naturaleza</span>
+              <a class="card-link" href="#detalle-glaciar" data-detalle="detalle-glaciar">Glaciar Perito Moreno</a>
+              <p>El Calafate, Santa Cruz</p>
+              <p>5 días</p>
+              <p>2 personas</p>
+              <p>Desde $650.000</p>
+              <p>4.9</p>
+            </div>
+          </article>
+          <article class="card" data-precio="380000" data-dias="3" data-tipo="Naturaleza" data-accesible="si">
+            <div class="card-foto">
+              <img src="../img/cards/02-destacados-cataratas-iguazu.jpg" alt="Cataratas del Iguazú">
+            </div>
+            <button class="favorito" data-id="2" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Naturaleza</span>
+              <a class="card-link" href="#detalle-iguazu" data-detalle="detalle-iguazu">Cataratas del Iguazú</a>
+              <p>Puerto Iguazú, Misiones</p>
+              <p>3 días</p>
+              <p>4 personas</p>
+              <p>Desde $380.000</p>
+              <p>4.8</p>
+            </div>
+          </article>
+          <article class="card" data-precio="520000" data-dias="5" data-tipo="Paseo" data-accesible="si">
+            <div class="card-foto">
+              <img src="../img/cards/03-destacados-tren-a-las-nubes.jpg" alt="Tren a las Nubes">
+            </div>
+            <button class="favorito" data-id="3" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Paseo</span>
+              <a class="card-link" href="#detalle-tren-nubes" data-detalle="detalle-tren-nubes">Tren a las Nubes</a>
+              <p>Salta</p>
+              <p>5 días</p>
+              <p>2 personas</p>
+              <p>Desde $520.000</p>
+              <p>4.7</p>
+            </div>
+          </article>
+          <article class="card" data-precio="340000" data-dias="3" data-tipo="Naturaleza" data-accesible="si">
+            <div class="card-foto">
+              <img src="../img/cards/04-destacados-ballenas-puerto-madryn.jpg" alt="Avistaje de ballenas">
+            </div>
+            <button class="favorito" data-id="4" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Naturaleza</span>
+              <a class="card-link" href="#detalle-ballenas" data-detalle="detalle-ballenas">Avistaje de ballenas</a>
+              <p>Puerto Madryn, Chubut</p>
+              <p>3 días</p>
+              <p>4 personas</p>
+              <p>Desde $340.000</p>
+              <p>4.8</p>
+            </div>
+          </article>
+          <article class="card" data-precio="590000" data-dias="4" data-tipo="Paseo" data-accesible="si">
+            <div class="card-foto">
+              <img src="../img/cards/12-destacados-tren-fin-del-mundo.jpg" alt="Tren del Fin del Mundo">
+            </div>
+            <button class="favorito" data-id="12" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Paseo</span>
+              <a class="card-link" href="#detalle-tren-fin" data-detalle="detalle-tren-fin">Tren del Fin del Mundo</a>
+              <p>Ushuaia, Tierra del Fuego</p>
+              <p>4 días</p>
+              <p>2 personas</p>
+              <p>Desde $590.000</p>
+              <p>4.6</p>
+            </div>
+          </article>
+          <article class="card" data-precio="310000" data-dias="2" data-tipo="Aventura" data-accesible="no">
+            <div class="card-foto">
+              <img src="../img/cards/14-destacados-ischigualasto.jpg" alt="Valle de la Luna">
+            </div>
+            <button class="favorito" data-id="14" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Aventura</span>
+              <a class="card-link" href="#detalle-ischigualasto" data-detalle="detalle-ischigualasto">Valle de la Luna</a>
+              <p>Ischigualasto, San Juan</p>
+              <p>2 días</p>
+              <p>4 personas</p>
+              <p>Desde $310.000</p>
+              <p>4.7</p>
+            </div>
+          </article>
+          <article class="card" data-precio="210000" data-dias="3" data-tipo="Aventura" data-accesible="no">
+            <div class="card-foto">
+              <img src="../img/cards/05-recomendaciones-cabalgata-tandil.jpg" alt="Cabalgata en las sierras">
+            </div>
+            <button class="favorito" data-id="5" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Aventura</span>
+              <a class="card-link" href="#detalle-tandil" data-detalle="detalle-tandil">Cabalgata en las sierras</a>
+              <p>Tandil, Buenos Aires</p>
+              <p>3 días</p>
+              <p>2 personas</p>
+              <p>Desde $210.000</p>
+              <p>4.5</p>
+            </div>
+          </article>
+          <article class="card" data-precio="480000" data-dias="5" data-tipo="Gastronomía" data-accesible="si">
+            <div class="card-foto">
+              <img src="../img/cards/06-recomendaciones-bodegas-mendoza.jpg" alt="Bodegas y vinos">
+            </div>
+            <button class="favorito" data-id="6" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Gastronomía</span>
+              <a class="card-link" href="#detalle-mendoza" data-detalle="detalle-mendoza">Bodegas y vinos</a>
+              <p>Mendoza</p>
+              <p>5 días</p>
+              <p>2 personas</p>
+              <p>Desde $480.000</p>
+              <p>4.7</p>
+            </div>
+          </article>
+          <article class="card" data-precio="720000" data-dias="7" data-tipo="Aventura" data-accesible="no">
+            <div class="card-foto">
+              <img src="../img/cards/07-recomendaciones-kayak-bariloche.jpg" alt="Kayak en el lago">
+            </div>
+            <button class="favorito" data-id="7" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Aventura</span>
+              <a class="card-link" href="#detalle-kayak" data-detalle="detalle-kayak">Kayak en el lago</a>
+              <p>Bariloche, Río Negro</p>
+              <p>7 días</p>
+              <p>4 personas</p>
+              <p>Desde $720.000</p>
+              <p>4.5</p>
+            </div>
+          </article>
+          <article class="card" data-precio="450000" data-dias="5" data-tipo="Cultura" data-accesible="no">
+            <div class="card-foto">
+              <img src="../img/cards/08-recomendaciones-quebrada-humahuaca.jpg" alt="Quebrada de Humahuaca">
+            </div>
+            <button class="favorito" data-id="8" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Cultura</span>
+              <a class="card-link" href="#detalle-hornocal" data-detalle="detalle-hornocal">Quebrada de Humahuaca</a>
+              <p>Jujuy</p>
+              <p>5 días</p>
+              <p>4 personas</p>
+              <p>Desde $450.000</p>
+              <p>4.8</p>
+            </div>
+          </article>
+          <article class="card" data-precio="390000" data-dias="3" data-tipo="Cultura" data-accesible="si">
+            <div class="card-foto">
+              <img src="../img/cards/13-recomendaciones-siete-colores-purmamarca.jpg" alt="Cerro de los Siete Colores">
+            </div>
+            <button class="favorito" data-id="13" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Cultura</span>
+              <a class="card-link" href="#detalle-purmamarca" data-detalle="detalle-purmamarca">Cerro de los Siete Colores</a>
+              <p>Purmamarca, Jujuy</p>
+              <p>3 días</p>
+              <p>2 personas</p>
+              <p>Desde $390.000</p>
+              <p>4.7</p>
+            </div>
+          </article>
+          <article class="card" data-precio="280000" data-dias="2" data-tipo="Paseo" data-accesible="si">
+            <div class="card-foto">
+              <img src="../img/cards/15-recomendaciones-salinas-grandes.jpg" alt="Salinas Grandes">
+            </div>
+            <button class="favorito" data-id="15" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Paseo</span>
+              <a class="card-link" href="#detalle-salinas" data-detalle="detalle-salinas">Salinas Grandes</a>
+              <p>Jujuy</p>
+              <p>2 días</p>
+              <p>2 personas</p>
+              <p>Desde $280.000</p>
+              <p>4.6</p>
+            </div>
+          </article>
+          <article class="card promo" data-precio="180000" data-dias="3" data-tipo="Relax" data-accesible="si">
+            <div class="card-foto">
+              <img src="../img/cards/09-promociones-termas-rio-hondo.jpg" alt="Escapada termal">
+            </div>
+            <span class="card-descuento">-40%</span>
+            <button class="favorito" data-id="9" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Relax</span>
+              <a class="card-link" href="#detalle-termas" data-detalle="detalle-termas">Escapada termal</a>
+              <p>Termas de Río Hondo, Santiago del Estero</p>
+              <p>3 días</p>
+              <p>2 personas</p>
+              <p><s>$300.000</s> | $180.000</p>
+              <p>4.5</p>
+            </div>
+          </article>
+          <article class="card promo" data-precio="300000" data-dias="5" data-tipo="Naturaleza" data-accesible="no">
+            <div class="card-foto">
+              <img src="../img/cards/10-promociones-esteros-ibera.jpg" alt="Esteros del Iberá">
+            </div>
+            <span class="card-descuento">-40%</span>
+            <button class="favorito" data-id="10" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Naturaleza</span>
+              <a class="card-link" href="#detalle-ibera" data-detalle="detalle-ibera">Esteros del Iberá</a>
+              <p>Corrientes</p>
+              <p>5 días</p>
+              <p>4 personas</p>
+              <p><s>$500.000</s> | $300.000</p>
+              <p>4.5</p>
+            </div>
+          </article>
+          <article class="card promo" data-precio="450000" data-dias="7" data-tipo="Aventura" data-accesible="no">
+            <div class="card-foto">
+              <img src="../img/cards/11-promociones-trekking-fitz-roy.jpg" alt="Trekking al Fitz Roy">
+            </div>
+            <span class="card-descuento">-40%</span>
+            <button class="favorito" data-id="11" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Aventura</span>
+              <a class="card-link" href="#detalle-fitz-roy" data-detalle="detalle-fitz-roy">Trekking al Fitz Roy</a>
+              <p>El Chaltén, Santa Cruz</p>
+              <p>7 días</p>
+              <p>2 personas</p>
+              <p><s>$800.000</s> | $450.000</p>
+              <p>4.8</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <button class="carrusel-flecha next" aria-label="Siguientes">
+        <svg viewBox="0 0 26 48" aria-hidden="true"><polyline points="2,2 24,24 2,46"/></svg>
+      </button>
+      <!-- Se muestra cuando los filtros no dejan ninguna card -->
+      <p class="sin-resultados oculto">No encontramos experiencias con esos filtros. Probá con otros o tocá Limpiar.</p>
+    </section>
+
+    <!--DETALLES: uno por experiencia, ocultos hasta que toca su card-->
+    <!-- Detalle: Glaciar Perito Moreno -->
+    <section class="seccion detalle oculto" id="detalle-glaciar">
+      <h2 class="seccion-titulo">Detalle: El Calafate, Santa Cruz</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/01-destacados-glaciar-perito-moreno.jpg" alt="Glaciar Perito Moreno">
+          <img src="../img/detalle/glaciar-1.jpg" alt="Glaciar Perito Moreno, foto 2">
+          <img src="../img/detalle/glaciar-2.jpg" alt="Glaciar Perito Moreno, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Navegá frente a las paredes de hielo del glaciar y hacé un minitrekking sobre su superficie con crampones y guías de montaña. Incluye traslados desde El Calafate y visita a las pasarelas.</p>
+          <p><strong>Duración:</strong> 5 días</p>
+          <p><strong>Participantes:</strong> 2 personas</p>
+          <p><strong>Precio:</strong> $650.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Desde septiembre a abril, con salidas todos los días.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="1">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-50.4967,-73.1377&amp;z=11&amp;output=embed" title="Mapa de Glaciar Perito Moreno"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">MR</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Martina Ruiz</p>
+              <p>"Ver caer bloques de hielo fue increíble, los guías re atentos."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">DF</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Diego Ferreyra</p>
+              <p>"Muy bien organizado, el minitrekking vale la pena."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">PG</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Paula Gómez</p>
+              <p>"Hace frío pero el paisaje lo compensa todo."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Cataratas del Iguazú -->
+    <section class="seccion detalle oculto" id="detalle-iguazu">
+      <h2 class="seccion-titulo">Detalle: Puerto Iguazú, Misiones</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/02-destacados-cataratas-iguazu.jpg" alt="Cataratas del Iguazú">
+          <img src="../img/detalle/iguazu-1.jpg" alt="Cataratas del Iguazú, foto 2">
+          <img src="../img/detalle/iguazu-2.jpg" alt="Cataratas del Iguazú, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Recorré los circuitos superior e inferior del Parque Nacional y llegá en tren ecológico a la Garganta del Diablo. Incluye paseo en lancha bajo los saltos y alojamiento en Puerto Iguazú.</p>
+          <p><strong>Duración:</strong> 3 días</p>
+          <p><strong>Participantes:</strong> 4 personas</p>
+          <p><strong>Precio:</strong> $380.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Todo el año, con salidas de lunes a sábado.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="2">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-25.6953,-54.4367&amp;z=11&amp;output=embed" title="Mapa de Cataratas del Iguazú"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">CB</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Carla Benítez</p>
+              <p>"La Garganta del Diablo te deja sin palabras."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">TA</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Tomás Acosta</p>
+              <p>"Muy completo, la lancha es lo mejor."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">LR</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Lucía Romero</p>
+              <p>"Llevá ropa de cambio, te mojás seguro."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Tren a las Nubes -->
+    <section class="seccion detalle oculto" id="detalle-tren-nubes">
+      <h2 class="seccion-titulo">Detalle: Salta</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/03-destacados-tren-a-las-nubes.jpg" alt="Tren a las Nubes">
+          <img src="../img/detalle/tren-nubes-1.jpg" alt="Tren a las Nubes, foto 2">
+          <img src="../img/detalle/tren-nubes-2.jpg" alt="Tren a las Nubes, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Subí hasta el viaducto La Polvorilla, a más de 4.200 metros, combinando bus y tren por la Quebrada del Toro. Incluye guía, almuerzo regional y noches en la ciudad de Salta.</p>
+          <p><strong>Duración:</strong> 5 días</p>
+          <p><strong>Participantes:</strong> 2 personas</p>
+          <p><strong>Precio:</strong> $520.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Desde abril a noviembre, con salidas los sábados.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="3">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-24.1833,-66.3833&amp;z=11&amp;output=embed" title="Mapa de Tren a las Nubes"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">FD</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Florencia Díaz</p>
+              <p>"El viaducto es impresionante, muy buena atención."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">MS</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Martín Sosa</p>
+              <p>"Largo pero vale cada kilómetro."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">AL</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Ana López</p>
+              <p>"Ojo con la altura, nos dieron té de coca."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Avistaje de ballenas -->
+    <section class="seccion detalle oculto" id="detalle-ballenas">
+      <h2 class="seccion-titulo">Detalle: Puerto Madryn, Chubut</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/04-destacados-ballenas-puerto-madryn.jpg" alt="Avistaje de ballenas">
+          <img src="../img/detalle/ballenas-1.jpg" alt="Avistaje de ballenas, foto 2">
+          <img src="../img/detalle/ballenas-2.jpg" alt="Avistaje de ballenas, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Navegá desde Puerto Pirámides para ver de cerca a la ballena franca austral en la Península Valdés. Incluye traslados, guía naturalista y visita a la lobería.</p>
+          <p><strong>Duración:</strong> 3 días</p>
+          <p><strong>Participantes:</strong> 4 personas</p>
+          <p><strong>Precio:</strong> $340.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Desde junio a diciembre, con salidas todos los días según el clima.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="4">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-42.5714,-64.2836&amp;z=11&amp;output=embed" title="Mapa de Avistaje de ballenas"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">SH</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Sofía Herrera</p>
+              <p>"Una ballena pasó al lado del barco, inolvidable."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">JC</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Juan Castro</p>
+              <p>"Excelente guía, explicó todo."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">VR</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Valentina Ríos</p>
+              <p>"Muy lindo, aunque había viento."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Tren del Fin del Mundo -->
+    <section class="seccion detalle oculto" id="detalle-tren-fin">
+      <h2 class="seccion-titulo">Detalle: Ushuaia, Tierra del Fuego</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/12-destacados-tren-fin-del-mundo.jpg" alt="Tren del Fin del Mundo">
+          <img src="../img/detalle/tren-fin-1.jpg" alt="Tren del Fin del Mundo, foto 2">
+          <img src="../img/detalle/tren-fin-2.jpg" alt="Tren del Fin del Mundo, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Viajá en el tren a vapor por el recorrido del antiguo tren de los presos hasta el Parque Nacional Tierra del Fuego. Incluye navegación por el Canal Beagle y alojamiento en Ushuaia.</p>
+          <p><strong>Duración:</strong> 4 días</p>
+          <p><strong>Participantes:</strong> 2 personas</p>
+          <p><strong>Precio:</strong> $590.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Todo el año, con salidas todos los días.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="12">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-54.827,-68.464&amp;z=11&amp;output=embed" title="Mapa de Tren del Fin del Mundo"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">GP</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Gonzalo Pérez</p>
+              <p>"Muy lindo paseo, ideal para ir con chicos."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">CT</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Camila Torres</p>
+              <p>"El canal Beagle fue lo mejor."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">HM</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Hernán Molina</p>
+              <p>"El tren es lento pero muy pintoresco."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Valle de la Luna -->
+    <section class="seccion detalle oculto" id="detalle-ischigualasto">
+      <h2 class="seccion-titulo">Detalle: Ischigualasto, San Juan</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/14-destacados-ischigualasto.jpg" alt="Valle de la Luna">
+          <img src="../img/detalle/ischigualasto-1.jpg" alt="Valle de la Luna, foto 2">
+          <img src="../img/detalle/ischigualasto-2.jpg" alt="Valle de la Luna, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Recorré en vehículo y a pie el circuito del Parque Provincial Ischigualasto: el Hongo, la Cancha de Bochas y el Submarino. Incluye guía, traslados desde San Juan y una noche en Villa Unión.</p>
+          <p><strong>Duración:</strong> 2 días</p>
+          <p><strong>Participantes:</strong> 4 personas</p>
+          <p><strong>Precio:</strong> $310.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Todo el año, con salidas los viernes y sábados.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="14">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-30.1667,-67.85&amp;z=11&amp;output=embed" title="Mapa de Valle de la Luna"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">RM</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Rocío Medina</p>
+              <p>"Parece otro planeta, súper recomendable."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">PG</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Pablo Giménez</p>
+              <p>"El recorrido con luna llena es único."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">AV</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Agustina Vera</p>
+              <p>"Mucho calor al mediodía, llevá agua."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Cabalgata en las sierras -->
+    <section class="seccion detalle oculto" id="detalle-tandil">
+      <h2 class="seccion-titulo">Detalle: Tandil, Buenos Aires</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/05-recomendaciones-cabalgata-tandil.jpg" alt="Cabalgata en las sierras">
+          <img src="../img/detalle/tandil-1.jpg" alt="Cabalgata en las sierras, foto 2">
+          <img src="../img/detalle/tandil-2.jpg" alt="Cabalgata en las sierras, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Cabalgá por las sierras de Tandil con baqueanos de la zona y terminá con una picada de quesos y salames. Incluye caballos mansos, cascos y dos noches en una cabaña.</p>
+          <p><strong>Duración:</strong> 3 días</p>
+          <p><strong>Participantes:</strong> 2 personas</p>
+          <p><strong>Precio:</strong> $210.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Todo el año, con salidas los fines de semana.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="5">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-37.3217,-59.1332&amp;z=11&amp;output=embed" title="Mapa de Cabalgata en las sierras"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">MR</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Micaela Rojas</p>
+              <p>"Los caballos súper mansos, ideal para principiantes."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">FS</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Federico Silva</p>
+              <p>"La picada del final, un lujo."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">JO</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Julieta Ortiz</p>
+              <p>"Muy lindo paisaje serrano."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Bodegas y vinos -->
+    <section class="seccion detalle oculto" id="detalle-mendoza">
+      <h2 class="seccion-titulo">Detalle: Mendoza</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/06-recomendaciones-bodegas-mendoza.jpg" alt="Bodegas y vinos">
+          <img src="../img/detalle/mendoza-1.jpg" alt="Bodegas y vinos, foto 2">
+          <img src="../img/detalle/mendoza-2.jpg" alt="Bodegas y vinos, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Visitá tres bodegas de Luján de Cuyo y el Valle de Uco con degustaciones guiadas y un almuerzo de pasos entre viñedos. Incluye traslados y alojamiento en Mendoza.</p>
+          <p><strong>Duración:</strong> 5 días</p>
+          <p><strong>Participantes:</strong> 2 personas</p>
+          <p><strong>Precio:</strong> $480.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Todo el año, con salidas de martes a domingo.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="6">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-33.039,-68.879&amp;z=11&amp;output=embed" title="Mapa de Bodegas y vinos"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">NS</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Natalia Suárez</p>
+              <p>"El almuerzo entre viñedos fue increíble."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">IR</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Ignacio Ramos</p>
+              <p>"Muy buena selección de bodegas."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">LC</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Lorena Castro</p>
+              <p>"Un poco apurado el último día."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Kayak en el lago -->
+    <section class="seccion detalle oculto" id="detalle-kayak">
+      <h2 class="seccion-titulo">Detalle: Bariloche, Río Negro</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/07-recomendaciones-kayak-bariloche.jpg" alt="Kayak en el lago">
+          <img src="../img/detalle/kayak-1.jpg" alt="Kayak en el lago, foto 2">
+          <img src="../img/detalle/kayak-2.jpg" alt="Kayak en el lago, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Remá por las aguas tranquilas del lago Moreno, con el cerro López y el Tronador de fondo. Salimos desde Playa sin Viento con guía bilingüe, kayaks dobles y todo el equipo incluido. No hace falta experiencia previa. Al final hay una parada en una playa escondida.</p>
+          <p><strong>Duración:</strong> 7 días</p>
+          <p><strong>Participantes:</strong> 4 personas</p>
+          <p><strong>Precio:</strong> $720.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Desde octubre a abril, con salida todos los lunes.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="7">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-41.06,-71.53&amp;z=11&amp;output=embed" title="Mapa de Kayak en el lago"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">LM</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Lucía Morales</p>
+              <p>"Hermosa experiencia, además el guía súper atento."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">JP</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Juan Pérez</p>
+              <p>"Muy buena la experiencia, muy lindos paisajes."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">SB</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Sofía Blanco</p>
+              <p>"Muy lindo, aunque hacía frío. Lleven abrigo."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Quebrada de Humahuaca -->
+    <section class="seccion detalle oculto" id="detalle-hornocal">
+      <h2 class="seccion-titulo">Detalle: Jujuy</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/08-recomendaciones-quebrada-humahuaca.jpg" alt="Quebrada de Humahuaca">
+          <img src="../img/detalle/hornocal-1.jpg" alt="Quebrada de Humahuaca, foto 2">
+          <img src="../img/detalle/hornocal-2.jpg" alt="Quebrada de Humahuaca, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Recorré Tilcara, Uquía y Humahuaca y subí al mirador de la Serranía de Hornocal, el cerro de los 14 colores. Incluye guía local, comidas regionales y alojamiento en Tilcara.</p>
+          <p><strong>Duración:</strong> 5 días</p>
+          <p><strong>Participantes:</strong> 4 personas</p>
+          <p><strong>Precio:</strong> $450.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Todo el año, con salidas los jueves.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="8">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-23.2,-65.2333&amp;z=11&amp;output=embed" title="Mapa de Quebrada de Humahuaca"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">MQ</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Milagros Quispe</p>
+              <p>"El Hornocal al atardecer es impactante."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">EF</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Esteban Flores</p>
+              <p>"Muy buena comida regional."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">DV</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Daniela Vargas</p>
+              <p>"Se siente la altura, ir despacio."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Cerro de los Siete Colores -->
+    <section class="seccion detalle oculto" id="detalle-purmamarca">
+      <h2 class="seccion-titulo">Detalle: Purmamarca, Jujuy</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/13-recomendaciones-siete-colores-purmamarca.jpg" alt="Cerro de los Siete Colores">
+          <img src="../img/detalle/purmamarca-1.jpg" alt="Cerro de los Siete Colores, foto 2">
+          <img src="../img/detalle/purmamarca-2.jpg" alt="Cerro de los Siete Colores, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Caminá el Paseo de los Colorados alrededor del cerro y recorré la feria artesanal del pueblo. Incluye guía, peña folklórica con cena y dos noches en Purmamarca.</p>
+          <p><strong>Duración:</strong> 3 días</p>
+          <p><strong>Participantes:</strong> 2 personas</p>
+          <p><strong>Precio:</strong> $390.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Todo el año, con salidas los viernes.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="13">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-23.745,-65.498&amp;z=11&amp;output=embed" title="Mapa de Cerro de los Siete Colores"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">BM</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Belén Mamaní</p>
+              <p>"El pueblo es hermoso y la peña muy divertida."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">RC</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Ramiro Cruz</p>
+              <p>"El paseo de los Colorados es corto y lindo."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">CP</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Carolina Paz</p>
+              <p>"Muy buena atención en el hospedaje."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Salinas Grandes -->
+    <section class="seccion detalle oculto" id="detalle-salinas">
+      <h2 class="seccion-titulo">Detalle: Jujuy</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/15-recomendaciones-salinas-grandes.jpg" alt="Salinas Grandes">
+          <img src="../img/detalle/salinas-1.jpg" alt="Salinas Grandes, foto 2">
+          <img src="../img/detalle/salinas-2.jpg" alt="Salinas Grandes, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Cruzá la Cuesta de Lipán hasta los 4.170 metros y caminá sobre el desierto de sal más grande del norte argentino. Incluye guía, traslados desde Purmamarca y lentes de sol.</p>
+          <p><strong>Duración:</strong> 2 días</p>
+          <p><strong>Participantes:</strong> 2 personas</p>
+          <p><strong>Precio:</strong> $280.000</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Todo el año, con salidas todos los días.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="15">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-23.62,-65.87&amp;z=11&amp;output=embed" title="Mapa de Salinas Grandes"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">AG</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Abril Gutiérrez</p>
+              <p>"Las fotos en la sal quedan increíbles."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">LB</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Lucas Benítez</p>
+              <p>"El reflejo del sol es fuerte, lleven lentes."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">MS</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Marina Sánchez</p>
+              <p>"El camino por la cuesta es hermoso."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Escapada termal -->
+    <section class="seccion detalle oculto" id="detalle-termas">
+      <h2 class="seccion-titulo">Detalle: Termas de Río Hondo, Santiago del Estero</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/09-promociones-termas-rio-hondo.jpg" alt="Escapada termal">
+          <img src="../img/detalle/termas-1.jpg" alt="Escapada termal, foto 2">
+          <img src="../img/detalle/termas-2.jpg" alt="Escapada termal, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Descansá en un hotel con piletas termales, circuito de spa y masajes descontracturantes. Incluye media pensión y acceso libre a las piletas durante toda la estadía.</p>
+          <p><strong>Duración:</strong> 3 días</p>
+          <p><strong>Participantes:</strong> 2 personas</p>
+          <p><strong>Precio:</strong> <s>$300.000</s> $180.000 (-40%)</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Todo el año, con ingreso cualquier día.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="9">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-27.4936,-64.8597&amp;z=11&amp;output=embed" title="Mapa de Escapada termal"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">GL</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Graciela Luna</p>
+              <p>"Ideal para desconectar, el agua es muy agradable."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">RA</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Roberto Aguirre</p>
+              <p>"Buen precio con la promo."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">SM</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Silvia Méndez</p>
+              <p>"La comida podría mejorar."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Esteros del Iberá -->
+    <section class="seccion detalle oculto" id="detalle-ibera">
+      <h2 class="seccion-titulo">Detalle: Corrientes</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/10-promociones-esteros-ibera.jpg" alt="Esteros del Iberá">
+          <img src="../img/detalle/ibera-1.jpg" alt="Esteros del Iberá, foto 2">
+          <img src="../img/detalle/ibera-2.jpg" alt="Esteros del Iberá, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Navegá en lancha por la laguna Iberá entre yacarés, carpinchos y ciervos de los pantanos, y hacé una caminata por el monte. Incluye guía naturalista y alojamiento en Colonia Carlos Pellegrini.</p>
+          <p><strong>Duración:</strong> 5 días</p>
+          <p><strong>Participantes:</strong> 4 personas</p>
+          <p><strong>Precio:</strong> <s>$500.000</s> $300.000 (-40%)</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Desde marzo a noviembre, con salidas los miércoles.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="10">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-28.537,-57.17&amp;z=11&amp;output=embed" title="Mapa de Esteros del Iberá"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">JA</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Jimena Ayala</p>
+              <p>"Vimos yacarés y carpinchos muy de cerca."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">ML</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Marcos Ledesma</p>
+              <p>"El atardecer en la laguna es único."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">EP</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Elena Ponce</p>
+              <p>"Muchos mosquitos, llevar repelente."</p>
+            </div>
+            <span class="comentario-estrellas">★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detalle: Trekking al Fitz Roy -->
+    <section class="seccion detalle oculto" id="detalle-fitz-roy">
+      <h2 class="seccion-titulo">Detalle: El Chaltén, Santa Cruz</h2>
+      <div class="detalle-principal">
+        <div class="detalle-galeria">
+          <img class="galeria-grande" src="../img/cards/11-promociones-trekking-fitz-roy.jpg" alt="Trekking al Fitz Roy">
+          <img src="../img/detalle/fitz-roy-1.jpg" alt="Trekking al Fitz Roy, foto 2">
+          <img src="../img/detalle/fitz-roy-2.jpg" alt="Trekking al Fitz Roy, foto 3">
+        </div>
+        <div class="detalle-info">
+          <p><strong>Descripción:</strong> Caminá hasta la Laguna de los Tres, al pie del cerro Fitz Roy, y hasta la Laguna Torre en una semana de trekking. Incluye guía de montaña, viandas y alojamiento en El Chaltén.</p>
+          <p><strong>Duración:</strong> 7 días</p>
+          <p><strong>Participantes:</strong> 2 personas</p>
+          <p><strong>Precio:</strong> <s>$800.000</s> $450.000 (-40%)</p>
+          <p><strong>Disponibilidad estimada (sujeta a confirmación):</strong> Desde noviembre a marzo, con salidas los domingos.</p>
+          <div class="detalle-botones">
+            <a href="reserva.html" class="btn">Reservar</a>
+            <button class="btn btn-guardar" data-id="11">Guardar <span class="guardar-estrella">★</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="detalle-extra">
+        <div class="detalle-mapa">
+          <h3>Mapa</h3>
+          <iframe src="https://maps.google.com/maps?q=-49.27,-73.02&amp;z=11&amp;output=embed" title="Mapa de Trekking al Fitz Roy"></iframe>
+        </div>
+        <div class="detalle-comentarios">
+          <h3>Comentarios</h3>
+          <div class="comentarios-caja">
+          <div class="comentario">
+            <span class="comentario-inicial">FI</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Facundo Ibarra</p>
+              <p>"La subida final es dura pero la vista lo vale."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">VN</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Valeria Núñez</p>
+              <p>"Muy buen guía, cuidó al grupo todo el tiempo."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★★</span>
+          </div>
+          <div class="comentario">
+            <span class="comentario-inicial">AC</span>
+            <div class="comentario-texto">
+              <p class="comentario-nombre">Andrés Correa</p>
+              <p>"Hay que tener buen estado físico."</p>
+            </div>
+            <span class="comentario-estrellas">★★★★</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!--FOOTER -->
+  <footer class="footer">
+    <div class="footer-col">
+      <h3>Contacto</h3>
+      <a href="https://wa.me/542494525200" class="footer-item">
+        <img src="../img/iconos/whatsapp-blanco.svg" alt="WhatsApp"> 2494525200
+      </a>
+      <a href="mailto:rumboviajes@gmail.com" class="footer-item">
+        <img src="../img/iconos/mail-blanco.svg" alt="Mail"> rumboviajes@gmail.com
+      </a>
+    </div>
+    <div class="footer-col footer-centro" id="quienes-somos">
+      <h3>Quiénes somos</h3>
+      <p>Somos una empresa de viajes y turismo argentina. Un equipo apasionado por descubrir el país que arma escapadas y experiencias a tu medida, desde la montaña hasta el mar. En Rumbo te ayudamos a encontrar tu próximo destino, reservar fácil y viajar tranquilo.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Redes sociales</h3>
+      <a href="#" class="footer-item">
+        <img src="../img/iconos/facebook-blanco.svg" alt="Facebook"> Rumbo Viajes
+      </a>
+      <a href="#" class="footer-item">
+        <img src="../img/iconos/instagram-blanco.svg" alt="Instagram"> rumbo.viajes
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/base.js"></script>
+  <script src="../js/resultados.js"></script>
+</body>
+</html>

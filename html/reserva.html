@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumbo | Reserva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/reserva.css">
+</head>
+<body>
+
+  <!--NAV-BAR-->
+  <header class="nav">
+    <a href="index.html" class="nav-logo" aria-label="Rumbo, ir al inicio">
+      <img src="../img/logo/rumbo-logo-blanco.svg" alt="Rumbo">
+    </a>
+
+    <!-- Buscador + desplegable -->
+    <form class="buscador" action="resultados.html" method="get">
+      <input type="search" name="destino" class="buscador-input"
+             placeholder="Buscar" aria-label="Buscar destino o experiencia">
+      <button type="button" class="btn-redondo buscador-flecha" aria-label="Elegir fecha y personas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7,10 12,15 17,10"/></svg>
+      </button>
+
+      <!-- Panel oculto: aparece con classList.toggle("activo") -->
+      <div class="buscador-panel">
+        <label class="campo">
+          <span class="campo-label">Fecha</span>
+          <input type="date" name="fecha" class="campo-input">
+        </label>
+        <div class="campo">
+          <span class="campo-label">Personas</span>
+          <div class="contador">
+            <button type="button" class="contador-btn restar" aria-label="Una persona menos">−</button>
+            <input type="number" name="personas" class="contador-input" value="2" readonly>
+            <button type="button" class="contador-btn sumar" aria-label="Una persona más">+</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-buscar">Buscar</button>
+      </div>
+    </form>
+
+    <nav class="nav-iconos" aria-label="Mi cuenta">
+      <a href="../html/reserva.html" class="nav-icono actual" aria-label="Mis reservas">
+        <img src="../img/iconos/reservas-nav-amarrillo.svg" alt="">
+      </a>
+      <a href="../html/mi-cuenta.html" class="nav-icono" aria-label="Mi cuenta">
+        <img src="../img/iconos/perfil-nav-actual.svg" alt="">
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="reserva">
+      <h1 class="reserva-titulo">Reservá tu experiencia</h1>
+
+      <!-- Aviso: oculto hasta que se envia la solicitud de la reserva (clase .activo) -->
+      <p class="aviso-reserva">¡Solicitud enviada! Te confirmamos la disponibilidad por mail.</p>
+
+      <div class="reserva-columnas">
+        <!--FORMULARIO-->
+        <form class="reserva-form" novalidate>
+          <h2 class="reserva-subtitulo">Formulario</h2>
+
+          <label class="reserva-campo">
+            <span>Nombres y Apellidos:</span>
+            <input type="text" id="nombre" placeholder="Ingresá nombres y apellidos" required>
+          </label>
+          <label class="reserva-campo">
+            <span>Fecha:</span>
+            <input type="date" id="fecha" required>
+          </label>
+          <label class="reserva-campo">
+            <span>Participantes:</span>
+            <input type="number" id="participantes" min="1" max="20" placeholder="Ingresá participantes" required>
+          </label>
+          <label class="reserva-campo">
+            <span>Email:</span>
+            <input type="email" id="email" placeholder="Ingresá email" required>
+          </label>
+          <label class="reserva-campo">
+            <span>Teléfono:</span>
+            <input type="tel" id="telefono" placeholder="Ingresá teléfono" required>
+          </label>
+
+          <button type="submit" class="btn btn-confirmar">Confirmar</button>
+        </form>
+
+        <!-- se completa con lo que se elige-->
+        <div class="reserva-resumen">
+          <h2 class="reserva-subtitulo">Resumen de reserva</h2>
+          <p><strong>Experiencia:</strong> <span id="resumen-experiencia"></span></p>
+          <p><strong>Fecha:</strong> <span id="resumen-fecha"></span></p>
+          <p><strong>Personas:</strong> <span id="resumen-personas"></span></p>
+          <p><strong>Precio total:</strong> <span id="resumen-precio"></span></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!--FOOTER-->
+  <footer class="footer">
+    <div class="footer-col">
+      <h3>Contacto</h3>
+      <a href="https://wa.me/542494525200" class="footer-item">
+        <img src="../img/iconos/whatsapp-blanco.svg" alt="WhatsApp"> 2494525200
+      </a>
+      <a href="mailto:rumboviajes@gmail.com" class="footer-item">
+        <img src="../img/iconos/mail-blanco.svg" alt="Mail"> rumboviajes@gmail.com
+      </a>
+    </div>
+    <div class="footer-col footer-centro" id="quienes-somos">
+      <h3>Quiénes somos</h3>
+      <p>Somos una empresa de viajes y turismo argentina. Un equipo apasionado por descubrir el país que arma escapadas y experiencias a tu medida, desde la montaña hasta el mar. En Rumbo te ayudamos a encontrar tu próximo destino, reservar fácil y viajar tranquilo.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Redes sociales</h3>
+      <a href="#" class="footer-item">
+        <img src="../img/iconos/facebook-blanco.svg" alt="Facebook"> Rumbo Viajes
+      </a>
+      <a href="#" class="footer-item">
+        <img src="../img/iconos/instagram-blanco.svg" alt="Instagram"> rumbo.viajes
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/base.js"></script>
+  <script src="../js/reserva.js"></script>
+</body>
+</html>

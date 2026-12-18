@@ -1,0 +1,291 @@
+/*solo lo de la página de resultados */
+
+
+/* 1. Clase para ocultar (filtros y detalle) */
+.oculto {
+  display: none;
+}
+
+
+/*2. Botón Filtros + panel desplegable*/
+.filtros {
+  position: relative;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 35px 30px 0;
+}
+
+.btn-filtros {
+  width: 205px;
+  height: 65px;
+  font-size: 20px;
+}
+
+/* Panel: oculto por defecto, se muestra con la clase .activo */
+.filtros-panel {
+  position: absolute;
+  top: 35px;
+  left: 283px;
+  z-index: 20;
+  width: 417px;
+  padding: 24px 24px 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--blanco);
+  border: 1px solid var(--gris);
+  box-shadow: var(--sombra);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.filtros-panel.activo {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.filtros-titulo {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+/* Etiquetas en gris arriba de cada campo */
+.filtro-label {
+  display: block;
+  font-size: 13px;
+  color: #9E9E9E;
+  margin-bottom: 8px;
+}
+
+.filtro-fila {
+  display: grid;
+  grid-template-columns: 120px 120px;
+  gap: 24px;
+  margin-bottom: 14px;
+}
+
+.filtro-input,
+.filtro-select {
+  width: 100%;
+  height: 35px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--texto);
+  border: 1px solid var(--gris);
+  background-color: var(--blanco);
+}
+
+.filtro-select {
+  width: 268px;
+  margin-bottom: 14px;
+}
+
+/* El contador de personas usa el mismo HTML que el del buscador, acá solo cambia el borde y el alto */
+.filtros-panel .contador {
+  height: 35px;
+  border-color: var(--gris);
+  justify-content: space-between;
+}
+
+.filtros-panel .contador-btn {
+  width: 32px;
+  font-size: 16px;
+}
+
+.filtros-panel .contador-input {
+  width: 40px;
+}
+
+.filtro-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.filtro-check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primario-oscuro);
+}
+
+/* Aplicar | Limpiar ocupan todo el ancho de abajo */
+.filtros-botones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 -12px 8px;
+}
+
+.filtros-botones .btn {
+  height: 50px;
+  font-size: 20px;
+}
+
+
+/*3. Carrusel de resultados*/
+.resultados {
+  padding-top: 175px;
+}
+
+.resultados .seccion-titulo {
+  margin-bottom: 27px;
+}
+
+/* En las cards con descuento la etiqueta va debajo del -40% (como en Promociones) */
+.promo .card-etiqueta {
+  top: 74px;
+  left: 19px;
+}
+
+.sin-resultados {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primario-oscuro);
+  padding: 40px 0;
+  text-align: center;
+}
+
+
+/*4. Detalle de la experiencia*/
+.detalle {
+  padding-top: 110px;
+}
+
+.detalle .seccion-titulo {
+  margin-bottom: 30px;
+}
+
+/* Fotos a la izquierda, datos a la derecha */
+.detalle-principal {
+  display: grid;
+  grid-template-columns: 415px 644px;
+  gap: 66px;
+}
+
+/* Galería de fotos*/
+.detalle-galeria {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.detalle-galeria img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+}
+
+.detalle-galeria .galeria-grande {
+  grid-column: 1 / 3;
+  height: 247px;
+}
+
+.detalle-info {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.detalle-info p {
+  margin-bottom: 22px;
+}
+
+.detalle-info strong {
+  font-weight: 800;
+}
+
+.detalle-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 30px;
+}
+
+.detalle-botones .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 197px;
+  gap: 8px;
+  height: 65px;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+/* estrella del botón Guardar: blanca y amarilla cuando está guardado */
+.btn-guardar.lleno .guardar-estrella {
+  color: var(--acento-oscuro);
+}
+
+/* Mapa a la izquierda, comentarios a la derecha */
+.detalle-extra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 40px;
+}
+
+.detalle-extra h3 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--primario-oscuro);
+  margin-bottom: 12px;
+}
+
+.detalle-mapa iframe {
+  width: 100%;
+  height: 250px;
+  border: none;
+}
+
+.comentarios-caja {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--gris);
+}
+
+.comentario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border: 1px solid #9E9E9E;
+}
+
+/* Círculo con las iniciales */
+.comentario-inicial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--primario-oscuro);
+  color: var(--blanco);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.comentario-texto {
+  flex: 1;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.comentario-nombre {
+  font-weight: 800;
+}
+
+.comentario-estrellas {
+  color: var(--acento-oscuro);
+  font-size: 20px;
+  letter-spacing: 4px;
+}

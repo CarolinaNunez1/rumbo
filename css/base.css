@@ -1,0 +1,498 @@
+/* estilos compartidos por todas las páginas de Rumbo*/
+
+/*Variables*/
+:root {
+  /* Paleta: primario, secundario y acento (3 tonos cada uno) */
+  --primario-claro: #1D8FC9;
+  --primario: #0B628E;
+  --primario-oscuro: #053F5C;
+  --secundario-claro: #ACD4E2;
+  --secundario: #77B9CF;
+  --secundario-oscuro: #429EBD;
+  --acento-claro: #FFE7BD;
+  --acento: #FFD080;
+  --acento-oscuro: #FFBA42;
+  /* Neutros */
+  --blanco: #FFFFFF;
+  --gris: #D9D9D9;
+  --texto: #1E2A32;
+
+  /* Grilla: 12 columnas, margen 80, medianil 24 (frame 1440) */
+  --margen: 80px;
+  --medianil: 24px;
+  --ancho-max: 1440px;
+
+  /* Sombra de la card al pasar el mouse */
+  --sombra-hover: 0 15px 30px rgba(5, 63, 92, 0.25);
+}
+
+/*Reset y tipografía */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Montserrat", sans-serif;
+  color: var(--texto);
+  background-color: var(--blanco);
+  line-height: 1.4;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Foco con teclado: contorno amarillo */
+:focus-visible {
+  outline: 2px solid var(--acento-oscuro);
+  outline-offset: 2px;
+}
+
+/*Botón redondo con flecha */
+.btn-redondo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--primario-oscuro);
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-redondo svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--blanco);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hover */
+.btn-redondo:hover {
+  background-color: var(--secundario-claro);
+}
+
+/* Nav-bar*/
+.nav {
+  position: sticky; /* queda fija arriba al bajar */
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  padding: 0 54px 0 18px;
+  background-color: var(--primario-oscuro);
+}
+
+.nav-logo img {
+  height: 52px;
+  width: auto;
+}
+
+.nav-iconos {
+  display: flex;
+  gap: 75px;
+}
+
+.nav-icono img {
+  width: 42px;
+  height: 42px;
+}
+
+/* Página actual: solo el ícono en amarillo */
+.nav-icono.actual {
+  outline: none;
+  background: none;
+}
+
+/*Buscador de la nav + panel desplegable*/
+.buscador {
+  position: absolute; /* a 480px del borde izquierdo */
+  left: 480px;
+  top: 23px;
+  display: flex;
+  gap: 10px;
+}
+
+/* Rectángulo blanco*/
+.buscador-input {
+  width: 400px;
+  height: 40px;
+  border: none;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 18px;
+  text-align: center;
+  color: var(--texto);
+  background-color: var(--blanco);
+}
+
+.buscador-input::placeholder {
+  color: var(--gris);
+}
+
+/* En la nav el botón desplegable de buscar, blanco con la flecha azul */
+.buscador-flecha {
+  background-color: var(--blanco);
+}
+
+.buscador-flecha svg {
+  stroke: var(--primario-oscuro);
+}
+
+/* Panel abierto: la flecha gira */
+.buscador-flecha.abierto {
+  transform: rotate(180deg);
+}
+
+/* Panel: oculto por defecto, se muestra con la clase .activo */
+.buscador-panel {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 400px;
+  padding: 20px;
+  background-color: var(--blanco);
+  box-shadow: var(--sombra-hover);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.buscador-panel.activo {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Campos como el formulario: etiqueta en negrita a la izquierda + input rectangulo blanco */
+.campo {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.campo-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.campo-input {
+  font-family: inherit;
+  font-size: 14px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--primario-oscuro);
+  color: var(--texto);
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  border: 1px solid var(--primario-oscuro);
+}
+
+.contador-btn {
+  width: 40px;
+  height: 34px;
+  border: none;
+  background: none;
+  font-size: 20px;
+  color: var(--primario-oscuro);
+  cursor: pointer;
+}
+
+.contador-input {
+  width: 48px;
+  border: none;
+  text-align: center;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Botón buscar desplegable */
+.btn {
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--blanco);
+  background-color: var(--primario-oscuro);
+  border: 2px solid transparent;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: var(--secundario-claro);
+  color: var(--primario-oscuro);
+}
+
+.btn:focus-visible {
+  outline: none;
+  border-color: var(--acento-oscuro);
+}
+
+.btn:disabled {
+  background-color: var(--gris);
+  cursor: not-allowed;
+}
+
+.btn-buscar {
+  align-self: center;
+}
+
+/* Secciones y títulos*/
+.seccion {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 51px var(--margen) 0;
+}
+
+.seccion:first-child {
+  padding-top: 40px;
+}
+
+/* Títulos: Montserrat ExtraBold */
+.seccion-titulo {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 58px;
+  color: var(--primario-oscuro);
+}
+
+.seccion:first-child .seccion-titulo {
+  margin-bottom: 27px;
+}
+
+/* Card de experiencia*/
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 320px;
+  background-color: var(--primario);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Hover: la card sube y la foto hace zoom */
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--sombra-hover);
+}
+
+.card-foto {
+  height: 200px;
+  overflow: hidden;
+}
+
+.card-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.card:hover .card-foto img {
+  transform: scale(1.08);
+  filter: brightness(1.1);
+}
+
+/* Datos de textos*/
+.card-cuerpo {
+  padding: 4px 10px;
+  font-size: 15px;
+  line-height: 18px;
+  color: var(--blanco);
+}
+
+/* El link del nombre cubre toda la card */
+.card-link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Precio viejo tachado de las promociones */
+.card-cuerpo s {
+  color: var(--gris);
+}
+
+/* Estrella de favorito: contorno amarillo (Vacía) / rellena (Llena) */
+.favorito {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.favorito svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--acento-oscuro);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.favorito.lleno svg {
+  fill: var(--acento-oscuro);
+}
+
+/* Etiqueta -40% (rectángulo amarillo) */
+.card-descuento {
+  position: absolute;
+  top: 16px;
+  left: 19px;
+  z-index: 2;
+  padding: 4px 12px;
+  background-color: var(--acento-oscuro);
+  color: #000000;
+  font-weight: 800;
+  font-size: 32px;
+  line-height: 42px;
+}
+
+/* Etiqueta del tipo de experiencia: arriba a la izquierda, a la altura de la estrella */
+.card-etiqueta {
+  position: absolute;
+  top: 24px;
+  left: 10px;
+  z-index: 2;
+  padding: 2px 8px;
+  background-color: var(--acento-claro);
+  color: var(--primario-oscuro);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* En promociones va debajo del -40% */
+.promos .card-etiqueta {
+  top: 74px;
+  left: 19px;
+}
+
+/*Carrusel*/
+.carrusel {
+  position: relative;
+}
+
+.carrusel-ventana {
+  overflow: hidden;
+  padding: 16px 0 24px; /* espacio para que la card suba sin cortarse */
+  margin: -16px 0 -24px;
+}
+
+.carrusel-pista {
+  display: flex;
+  gap: var(--medianil);
+  transition: transform 0.5s ease-in-out;
+}
+
+/* 4 cards a la vista: (ancho - 3 medianiles) / 4 = 302px en el frame de 1440 */
+.carrusel-pista .card {
+  flex: 0 0 calc((100% - 3 * var(--medianil)) / 4);
+}
+
+/* Flechas */
+.carrusel-flecha {
+  position: absolute;
+  bottom: 190px; /* a la altura de la foto */
+  display: flex;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.carrusel-flecha svg {
+  width: 26px;
+  height: 48px;
+  fill: none;
+  stroke: var(--primario-oscuro);
+  stroke-width: 1.5;
+}
+
+.carrusel-flecha.prev { left: 22px; }
+.carrusel-flecha.next { right: 22px; }
+
+/*Footer*/
+.footer {
+  margin-top: 113px;
+  min-height: 304px;
+  padding: 60px var(--margen) 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  background-color: var(--primario-oscuro);
+  color: var(--blanco);
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 233px;
+}
+
+/* Subtítulos: Montserrat Bold */
+.footer h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.footer-centro {
+  align-items: center;
+  text-align: center;
+  max-width: 430px;
+}
+
+.footer-centro p {
+  font-size: 14px;
+  line-height: 18px;
+}
+
+.footer-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.footer-item img {
+  width: 22px;
+  height: 22px;
+}

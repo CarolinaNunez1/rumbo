@@ -1,0 +1,8 @@
+/*solo lo propio de la Home. Lo compartido está en base.css */
+
+/* Promociones: 3 cards fijas, sin flechas */
+.promos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--medianil);
+}

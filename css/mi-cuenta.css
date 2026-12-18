@@ -1,0 +1,178 @@
+/* Clase para ocultar*/
+.oculto {
+  display: none;
+}
+
+
+/*Página*/
+.cuenta {
+  position: relative;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 80px var(--margen) 67px;
+}
+
+.cuenta-saludo {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--primario-oscuro);
+  margin-left: -36px;
+}
+
+.cuenta-titulo {
+  text-align: center;
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--primario-oscuro);
+  margin-top: 50px;
+}
+
+
+/* notificaciones y preferencias */
+.cuenta-iconos {
+  position: absolute;
+  top: 35px;
+  right: 56px;
+  display: flex;
+  gap: 76px;
+}
+
+.cuenta-icono {
+  display: flex;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.cuenta-icono img {
+  width: 42px;
+  height: 42px;
+}
+
+/* Paneles: ocultos, aparecen con la clase .activo (como el del buscador) */
+.cuenta-panel {
+  position: absolute;
+  top: 62px;
+  right: 0;
+  z-index: 20;
+  width: 320px;
+  height: 280px;
+  padding: 16px 14px;
+  background-color: var(--blanco);
+  border: 1px solid var(--secundario-oscuro);
+  box-shadow: var(--sombra);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.cuenta-panel.activo {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* el de notificaciones se alinea con el icono de la campanita */
+.panel-notificaciones {
+  right: 118px;
+}
+
+.cuenta-panel h3 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.notificacion {
+  font-size: 13px;
+  line-height: 18px;
+  margin-bottom: 22px;
+}
+
+.notificacion-titulo {
+  font-weight: 800;
+}
+
+.notificacion-hora {
+  font-size: 10px;
+  color: #9E9E9E;
+}
+
+.preferencia-label {
+  display: block;
+  font-size: 12px;
+  color: #9E9E9E;
+  margin-bottom: 6px;
+}
+
+.preferencia-select {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 6px 10px;
+  border: none;
+  background-color: var(--gris);
+  margin-bottom: 18px;
+}
+
+.preferencia-check {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 240px;
+  margin: 0 0 8px 12px;
+  font-size: 13px;
+}
+
+.preferencia-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primario-oscuro);
+}
+
+
+/* Mis reservas*/
+.cuenta-subtitulo {
+  font-size: 32px;
+  color: #000000;
+  font-weight: 800;
+  margin: 50px 0 120px;
+}
+
+.cuenta-reserva p {
+  max-width: 800px;
+  font-size: 15px;
+  margin-bottom: 40px;
+}
+
+.cuenta-reserva strong {
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.cuenta-vacio {
+  text-align: center;
+  font-size: 18px;
+  margin: 40px 0;
+}
+
+.cuenta-vacio a {
+  color: var(--primario);
+  font-weight: 700;
+}
+
+
+/*Mis favoritos: 4 x fila */
+.favoritos-grilla {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px var(--medianil);
+  margin-top: 45px;
+}
+
+/* En las cards con descuento la etiqueta va debajo del -40% */
+.promo .card-etiqueta {
+  top: 74px;
+  left: 19px;
+}

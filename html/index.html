@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumbo | Escapadas y experiencias en Argentina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/home.css">
+</head>
+<body>
+
+  <!-- NAV-BAR-->
+  <header class="nav">
+    <a href="index.html" class="nav-logo" aria-label="Rumbo, ir al inicio">
+      <img src="../img/logo/rumbo-logo-blanco.svg" alt="Rumbo">
+    </a>
+
+    <!-- Buscador: rectángulo + botón redondo con flecha que despliega fecha y personas. Se busca con Enter. -->
+    <form class="buscador" action="resultados.html" method="get">
+      <input type="search" name="destino" class="buscador-input"
+             placeholder="Buscar" aria-label="Buscar destino o experiencia">
+      <button type="button" class="btn-redondo buscador-flecha" aria-label="Elegir fecha y personas">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="7,10 12,15 17,10"/></svg>
+      </button>
+
+      <!-- Panel oculto: aparece con classList.toggle("activo") -->
+      <div class="buscador-panel">
+        <label class="campo">
+          <span class="campo-label">Fecha</span>
+          <input type="date" name="fecha" class="campo-input">
+        </label>
+        <div class="campo">
+          <span class="campo-label">Personas</span>
+          <div class="contador">
+            <button type="button" class="contador-btn restar" aria-label="Una persona menos">−</button>
+            <input type="number" name="personas" class="contador-input" value="2" readonly>
+            <button type="button" class="contador-btn sumar" aria-label="Una persona más">+</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-buscar">Buscar</button>
+      </div>
+    </form>
+
+    <nav class="nav-iconos" aria-label="Mi cuenta">
+      <a href="../html/reserva.html" class="nav-icono" aria-label="Mis reservas">
+        <img src="../img/iconos/reservas-nav-actual.svg" alt="">
+      </a>
+      <a href="../html/mi-cuenta.html" class="nav-icono" aria-label="Mi cuenta">
+        <img src="../img/iconos/perfil-nav-actual.svg" alt="">
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!--CARRUSEL: DESTACADOS -->
+    <section class="seccion carrusel" aria-labelledby="titulo-destacados">
+      <h2 class="seccion-titulo" id="titulo-destacados">Destacados</h2>
+      <button class="carrusel-flecha prev" aria-label="Anteriores">
+        <svg viewBox="0 0 26 48" aria-hidden="true"><polyline points="24,2 2,24 24,46"/></svg>
+      </button>
+      <div class="carrusel-ventana">
+        <div class="carrusel-pista">
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/01-destacados-glaciar-perito-moreno.jpg" alt="Glaciar Perito Moreno">
+            </div>
+            <button class="favorito" data-id="1" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Naturaleza</span>
+              <a class="card-link" href="resultados.html">Glaciar Perito Moreno</a>
+              <p>El Calafate, Santa Cruz</p>
+              <p>5 días</p>
+              <p>2 personas</p>
+              <p>Desde $650.000</p>
+              <p>4.9</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/02-destacados-cataratas-iguazu.jpg" alt="Cataratas del Iguazú">
+            </div>
+            <button class="favorito" data-id="2" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Naturaleza</span>
+              <a class="card-link" href="resultados.html">Cataratas del Iguazú</a>
+              <p>Puerto Iguazú, Misiones</p>
+              <p>3 días</p>
+              <p>4 personas</p>
+              <p>Desde $380.000</p>
+              <p>4.8</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/03-destacados-tren-a-las-nubes.jpg" alt="Tren a las Nubes">
+            </div>
+            <button class="favorito" data-id="3" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Paseo</span>
+              <a class="card-link" href="resultados.html">Tren a las Nubes</a>
+              <p>Salta</p>
+              <p>5 días</p>
+              <p>2 personas</p>
+              <p>Desde $520.000</p>
+              <p>4.7</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/04-destacados-ballenas-puerto-madryn.jpg" alt="Avistaje de ballenas">
+            </div>
+            <button class="favorito" data-id="4" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Naturaleza</span>
+              <a class="card-link" href="resultados.html">Avistaje de ballenas</a>
+              <p>Puerto Madryn, Chubut</p>
+              <p>3 días</p>
+              <p>4 personas</p>
+              <p>Desde $340.000</p>
+              <p>4.8</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/12-destacados-tren-fin-del-mundo.jpg" alt="Tren del Fin del Mundo">
+            </div>
+            <button class="favorito" data-id="12" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Paseo</span>
+              <a class="card-link" href="resultados.html">Tren del Fin del Mundo</a>
+              <p>Ushuaia, Tierra del Fuego</p>
+              <p>4 días</p>
+              <p>2 personas</p>
+              <p>Desde $590.000</p>
+              <p>4.6</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/14-destacados-ischigualasto.jpg" alt="Valle de la Luna">
+            </div>
+            <button class="favorito" data-id="14" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Aventura</span>
+              <a class="card-link" href="resultados.html">Valle de la Luna</a>
+              <p>Ischigualasto, San Juan</p>
+              <p>2 días</p>
+              <p>4 personas</p>
+              <p>Desde $310.000</p>
+              <p>4.7</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <button class="carrusel-flecha next" aria-label="Siguientes">
+        <svg viewBox="0 0 26 48" aria-hidden="true"><polyline points="2,2 24,24 2,46"/></svg>
+      </button>
+    </section>
+
+    <!--CARRUSEL: RECOMENDACIONES PARA VOS-->
+    <section class="seccion carrusel" aria-labelledby="titulo-recomendaciones">
+      <h2 class="seccion-titulo" id="titulo-recomendaciones">Recomendaciones para vos</h2>
+      <button class="carrusel-flecha prev" aria-label="Anteriores">
+        <svg viewBox="0 0 26 48" aria-hidden="true"><polyline points="24,2 2,24 24,46"/></svg>
+      </button>
+      <div class="carrusel-ventana">
+        <div class="carrusel-pista">
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/05-recomendaciones-cabalgata-tandil.jpg" alt="Cabalgata en las sierras">
+            </div>
+            <button class="favorito" data-id="5" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Aventura</span>
+              <a class="card-link" href="resultados.html">Cabalgata en las sierras</a>
+              <p>Tandil, Buenos Aires</p>
+              <p>3 días</p>
+              <p>2 personas</p>
+              <p>Desde $210.000</p>
+              <p>4.5</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/06-recomendaciones-bodegas-mendoza.jpg" alt="Bodegas y vinos">
+            </div>
+            <button class="favorito" data-id="6" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Paseo</span>
+              <a class="card-link" href="resultados.html">Bodegas y vinos</a>
+              <p>Mendoza</p>
+              <p>5 días</p>
+              <p>2 personas</p>
+              <p>Desde $480.000</p>
+              <p>4.7</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/07-recomendaciones-kayak-bariloche.jpg" alt="Kayak en el lago">
+            </div>
+            <button class="favorito" data-id="7" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Aventura</span>
+              <a class="card-link" href="resultados.html">Kayak en el lago</a>
+              <p>Bariloche, Río Negro</p>
+              <p>7 días</p>
+              <p>4 personas</p>
+              <p>Desde $720.000</p>
+              <p>4.5</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/08-recomendaciones-quebrada-humahuaca.jpg" alt="Quebrada de Humahuaca">
+            </div>
+            <button class="favorito" data-id="8" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Cultura</span>
+              <a class="card-link" href="resultados.html">Quebrada de Humahuaca</a>
+              <p>Jujuy</p>
+              <p>5 días</p>
+              <p>4 personas</p>
+              <p>Desde $450.000</p>
+              <p>4.8</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/13-recomendaciones-siete-colores-purmamarca.jpg" alt="Cerro de los Siete Colores">
+            </div>
+            <button class="favorito" data-id="13" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Cultura</span>
+              <a class="card-link" href="resultados.html">Cerro de los Siete Colores</a>
+              <p>Purmamarca, Jujuy</p>
+              <p>3 días</p>
+              <p>2 personas</p>
+              <p>Desde $390.000</p>
+              <p>4.7</p>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-foto">
+              <img src="../img/cards/15-recomendaciones-salinas-grandes.jpg" alt="Salinas Grandes">
+            </div>
+            <button class="favorito" data-id="15" aria-label="Guardar en favoritos">
+              <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+            </button>
+            <div class="card-cuerpo">
+              <span class="card-etiqueta">Paseo</span>
+              <a class="card-link" href="resultados.html">Salinas Grandes</a>
+              <p>Jujuy</p>
+              <p>2 días</p>
+              <p>2 personas</p>
+              <p>Desde $280.000</p>
+              <p>4.6</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <button class="carrusel-flecha next" aria-label="Siguientes">
+        <svg viewBox="0 0 26 48" aria-hidden="true"><polyline points="2,2 24,24 2,46"/></svg>
+      </button>
+    </section>
+
+    <!--PROMOCIONES: 3 cards fijas-->
+    <section class="seccion" aria-labelledby="titulo-promociones">
+      <h2 class="seccion-titulo" id="titulo-promociones">Promociones</h2>
+      <div class="promos">
+        <article class="card">
+          <div class="card-foto">
+            <img src="../img/cards/09-promociones-termas-rio-hondo.jpg" alt="Escapada termal">
+          </div>
+          <span class="card-descuento">-40%</span>
+          <button class="favorito" data-id="9" aria-label="Guardar en favoritos">
+            <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+          </button>
+          <div class="card-cuerpo">
+            <span class="card-etiqueta">Relax</span>
+            <a class="card-link" href="resultados.html">Escapada termal</a>
+            <p>Termas de Río Hondo, Santiago del Estero</p>
+            <p>3 días</p>
+            <p>2 personas</p>
+            <p><s>$300.000</s> | $180.000</p>
+            <p>4.5</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-foto">
+            <img src="../img/cards/10-promociones-esteros-ibera.jpg" alt="Esteros del Iberá">
+          </div>
+          <span class="card-descuento">-40%</span>
+          <button class="favorito" data-id="10" aria-label="Guardar en favoritos">
+            <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+          </button>
+          <div class="card-cuerpo">
+            <span class="card-etiqueta">Naturaleza</span>
+            <a class="card-link" href="resultados.html">Esteros del Iberá</a>
+            <p>Corrientes</p>
+            <p>5 días</p>
+            <p>4 personas</p>
+            <p><s>$500.000</s> | $300.000</p>
+            <p>4.5</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-foto">
+            <img src="../img/cards/11-promociones-trekking-fitz-roy.jpg" alt="Trekking al Fitz Roy">
+          </div>
+          <span class="card-descuento">-40%</span>
+          <button class="favorito" data-id="11" aria-label="Guardar en favoritos">
+            <svg viewBox="0 0 24 24"><polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6"/></svg>
+          </button>
+          <div class="card-cuerpo">
+            <span class="card-etiqueta">Aventura</span>
+            <a class="card-link" href="resultados.html">Trekking al Fitz Roy</a>
+            <p>El Chaltén, Santa Cruz</p>
+            <p>7 días</p>
+            <p>2 personas</p>
+            <p><s>$800.000</s> | $450.000</p>
+            <p>4.8</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!--FOOTER -->
+  <footer class="footer">
+    <div class="footer-col">
+      <h3>Contacto</h3>
+      <a href="https://wa.me/542494525200" class="footer-item">
+        <img src="../img/iconos/whatsapp-blanco.svg" alt="WhatsApp"> 2494525200
+      </a>
+      <a href="mailto:rumboviajes@gmail.com" class="footer-item">
+        <img src="../img/iconos/mail-blanco.svg" alt="Mail"> rumboviajes@gmail.com
+      </a>
+    </div>
+    <div class="footer-col footer-centro" id="quienes-somos">
+      <h3>Quiénes somos</h3>
+      <p>Somos una empresa de viajes y turismo argentina. Un equipo apasionado por descubrir el país que arma escapadas y experiencias a tu medida, desde la montaña hasta el mar. En Rumbo te ayudamos a encontrar tu próximo destino, reservar fácil y viajar tranquilo.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Redes sociales</h3>
+      <a href="#" class="footer-item">
+        <img src="../img/iconos/facebook-blanco.svg" alt="Facebook"> Rumbo Viajes
+      </a>
+      <a href="#" class="footer-item">
+        <img src="../img/iconos/instagram-blanco.svg" alt="Instagram"> rumbo.viajes
+      </a>
+    </div>
+  </footer>
+
+  <script src="../js/base.js"></script>
+</body>
+</html>
