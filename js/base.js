@@ -21,12 +21,12 @@ if (flechaBuscador && panelBuscador) {
   });
 }
 
-/* Contador de personas: botones − y + */
-const inputPersonas = document.querySelector(".contador-input");
-const botonRestar = document.querySelector(".contador-btn.restar");
-const botonSumar = document.querySelector(".contador-btn.sumar");
+/* Contador de personas: botones − y + (con forEach, porque en Resultados hay otro contador en el panel de filtros) */
+document.querySelectorAll(".contador").forEach((contador) => {
+  const inputPersonas = contador.querySelector(".contador-input");
+  const botonRestar = contador.querySelector(".contador-btn.restar");
+  const botonSumar = contador.querySelector(".contador-btn.sumar");
 
-if (inputPersonas && botonRestar && botonSumar) {
   botonRestar.addEventListener("click", () => {
     let valor = parseInt(inputPersonas.value);
     if (valor > 1) valor--;
@@ -38,7 +38,7 @@ if (inputPersonas && botonRestar && botonSumar) {
     if (valor < 20) valor++;
     inputPersonas.value = valor;
   });
-}
+});
 
 
 /* 2. FAVORITOS: se guardan los id en localStorage para que después aparezcan en Mi cuenta. */
